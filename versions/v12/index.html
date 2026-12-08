@@ -200,21 +200,28 @@
   .datebtn span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .datebtn:not(.set) span { color: #85777f; }
 
   /* календарь */
-  dialog.cal { width: min(480px, calc(100% - 24px)); }
-  .calbox { display: grid; gap: 16px; padding: 28px; } .cal-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .cal-top h2 { font-size: 28px; }
-  .calbox .x { width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--dawn); display: grid; place-items: center; }
-  .cal-nav { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; gap: 8px; } .cal-month { text-align: center; font-family: var(--serif); font-size: 26px; }
-  .calbox .round { width: 48px; height: 48px; border: 1px solid var(--line); border-radius: 50%; background: #fff; display: grid; place-items: center; transition: background-color .2s; } .calbox .round:hover:not(:disabled) { background: var(--dawn); } .calbox .round:disabled { opacity: .3; cursor: not-allowed; }
-  .cal-week, .cal-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
-  .cal-week span { text-align: center; font-size: 12px; font-weight: 700; letter-spacing: .06em; color: var(--muted); padding: 4px 0; }
-  .day { position: relative; aspect-ratio: 1; min-height: 40px; border: 0; border-radius: 16px; font-weight: 700; font-size: 16px; background: #fff; color: var(--ink); transition: transform .2s var(--ease), background-color .2s; }
-  .day.free { background: #e1f1e5; color: #1d6b3b; } .day.few { background: #fdecc9; color: #8a5a07; } .day.few::after { content: ""; position: absolute; left: 50%; bottom: 7px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: #d98b0d; }
-  .day.full { background: #ececf1; color: #8b8b99; text-decoration: line-through; cursor: not-allowed; } .day.past { background: #f7f4f1; color: #c9c0bc; cursor: not-allowed; }
-  .day:not(:disabled):hover { transform: scale(1.08); } .day.inrange { background: var(--dawn-2); color: var(--ink); } .day.sel { background: var(--sun); color: #fff; box-shadow: 0 8px 18px -8px rgb(200 72 31 / .8); }
+  dialog.cal { width: min(440px, calc(100% - 24px)); overflow: hidden; border-radius: 28px; }
+  .calbox { display: flex; flex-direction: column; max-height: calc(100dvh - 24px); }
+  .cal-body { position: relative; display: grid; gap: 12px; padding: 20px 18px 12px; overflow: auto; }
+  .cal-head { display: flex; align-items: center; gap: 8px; } .cal-t { flex: 1; }
+  .cal-step { margin: 0; font-size: 13px; font-weight: 600; color: var(--sun); } .cal-month { margin: 2px 0 0; font-family: var(--serif); font-weight: 400; font-size: 24px; line-height: 1.15; }
+  .cal-nav { display: flex; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: #fff; }
+  .cal-nav .ib { width: 38px; height: 38px; border: 0; border-radius: 50%; background: transparent; display: grid; place-items: center; } .cal-nav .ib:hover:not(:disabled) { background: var(--dawn); } .cal-nav .ib:disabled { opacity: .3; cursor: not-allowed; }
+  .cal-help { width: 40px; height: 40px; flex: none; border: 1px solid var(--line); border-radius: 50%; background: #fff; font-weight: 700; font-size: 16px; } .cal-help[aria-expanded="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .cal-pop { position: absolute; z-index: 3; top: 72px; left: 18px; right: 18px; display: grid; gap: 8px; padding: 14px 16px; border-radius: 20px; background: #fff; font-size: 14px; box-shadow: 0 20px 50px -10px rgb(39 28 37 / .35); }
+  .cal-pop[hidden] { display: none; }
+  .cal-pop ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; } .cal-pop li { display: flex; align-items: center; gap: 10px; } .cal-pop p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+  .sw { width: 22px; height: 22px; border-radius: 7px; flex: none; } .sw.free { background: #e1f1e5; } .sw.full { background: #ececf1; } .sw.pick { background: var(--sun); }
+  .cal-week, .cal-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+  .cal-week span { text-align: center; font-size: 12px; font-weight: 700; color: var(--muted); padding: 2px 0; }
+  .day { position: relative; aspect-ratio: 1; border: 0; border-radius: 13px; font-weight: 700; font-size: 15px; background: #fff; color: var(--ink); transition: transform .2s var(--ease); }
+  .day.free { background: #e1f1e5; color: #1d6b3b; } .day.full { background: #ececf1; color: #8b8b99; text-decoration: line-through; cursor: not-allowed; } .day.past { background: transparent; color: #c9c0bc; cursor: not-allowed; }
+  .day:not(:disabled):hover { transform: scale(1.07); } .day.inrange { background: var(--dawn-2); color: var(--ink); } .day.sel { background: var(--sun); color: #fff; }
   .day.empty { visibility: hidden; }
-  .cal-legend { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; padding: 16px; border-radius: 20px; background: #f4efec; } .cal-legend li { display: flex; align-items: center; gap: 10px; } .cal-legend b { display: block; font-size: 14px; } .cal-legend small { display: block; font-size: 12px; color: var(--muted); }
-  .sw { width: 18px; height: 18px; border-radius: 50%; flex: none; } .sw.free { background: #2e9d57; } .sw.few { background: #f0a21f; } .sw.full { background: #a3a3b3; } .sw.pick { width: 28px; height: 14px; border-radius: 8px; background: var(--sun); }
-  .cal-hint { font-size: 13px; color: var(--muted); }
+  .cal-foot { display: flex; align-items: center; gap: 10px; padding: 12px 18px 14px; border-top: 1px solid var(--line); background: var(--day); }
+  .cal-per { flex: 1; line-height: 1.25; } .cal-per b { display: block; font-size: 15px; white-space: nowrap; } .cal-per span { font-size: 13px; color: var(--muted); }
+  .cal-cancel { border: 0; background: transparent; padding: 12px 10px; border-radius: 999px; font-weight: 600; color: var(--muted); }
+  .cal-done { border: 0; padding: 13px 22px; border-radius: 999px; background: var(--sun); color: #fff; font-weight: 700; box-shadow: 0 10px 20px -10px rgb(200 72 31 / .9); } .cal-done:disabled { opacity: .4; cursor: not-allowed; box-shadow: none; }
 
   /* подвал: ангельская надпись с нимбом и крыльями */
   .angel { display: flex; align-items: center; justify-content: center; gap: clamp(6px, 2vw, 32px); background: none; -webkit-background-clip: border-box; background-clip: border-box; color: inherit; padding: .22em 0 0; margin-bottom: 24px; }
@@ -228,7 +235,9 @@
   @media (max-width: 900px) { .svc { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 640px) {
     .room { flex-basis: 86vw; } .room h3 { font-size: 30px; } .grp .row { padding: 18px; gap: 14px; } .grp .ic { width: 50px; height: 50px; } .grp .tx b { font-size: 17px; }
-    .calbox { padding: 20px 16px; gap: 14px; } .cal-top h2 { font-size: 24px; } .cal-legend { grid-template-columns: 1fr; } .cal-week, .cal-days { gap: 4px; } .day { border-radius: 12px; font-size: 15px; }
+    .cal-week, .cal-days { gap: 4px; } .day { border-radius: 12px; }
+    .cal-body { padding: 18px 14px 10px; } .cal-month { font-size: 21px; white-space: nowrap; } .cal-nav .ib { width: 34px; height: 34px; } .cal-help { width: 36px; height: 36px; } .cal-pop { top: 64px; left: 14px; right: 14px; }
+    .cal-foot { gap: 4px; padding: 10px 14px 12px; } .cal-per b { font-size: 14px; } .cal-cancel { padding: 10px 8px; font-size: 15px; } .cal-done { padding: 12px 18px; font-size: 15px; }
     .faq summary { padding: 16px 18px; font-size: 16px; } .faq details p { padding: 0 18px 16px; }
   }
   @media (prefers-reduced-motion: reduce) { .angel .halo, .angel .wing { animation: none !important; } }
@@ -370,19 +379,29 @@
     <button class="btn sun" type="submit" data-i18n="bk.send">Отправить заявку</button><p class="fine" data-i18n="f.demo">Форма пока не подключена: отправка заявок не работает. Позвоните в отель.</p></form>
 </div></dialog>
 
-<dialog id="calDialog" class="cal" aria-labelledby="calTitle"><div class="calbox">
-  <div class="cal-top"><h2 id="calTitle" data-i18n="cal.title">Выберите даты</h2><button class="x" type="button" id="calClose" aria-label="Закрыть" data-i18n-attr="aria-label:close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
-  <div class="cal-nav"><button type="button" class="round" id="calPrev" aria-label="Предыдущий месяц" data-i18n-attr="aria-label:cal.prev"><svg class="i" aria-hidden="true"><use href="#i-left"/></svg></button><div class="cal-month" id="calMonth" aria-live="polite"></div><button type="button" class="round" id="calNext" aria-label="Следующий месяц" data-i18n-attr="aria-label:cal.next"><svg class="i" aria-hidden="true"><use href="#i-right"/></svg></button></div>
-  <div class="cal-week" id="calWeek" aria-hidden="true"></div>
-  <div class="cal-days" id="calDays"></div>
-  <ul class="cal-legend">
-    <li><i class="sw free"></i><span><b data-i18n="cal.free">Свободно</b><small data-i18n="cal.freeD">Есть номера</small></span></li>
-    <li><i class="sw few"></i><span><b data-i18n="cal.few">Мало мест</b><small data-i18n="cal.fewD">Осталось 1–2 номера</small></span></li>
-    <li><i class="sw full"></i><span><b data-i18n="cal.full">Занято</b><small data-i18n="cal.fullD">Нет свободных номеров</small></span></li>
-    <li><i class="sw pick"></i><span><b data-i18n="cal.period">Ваш период</b><small id="calPeriod"></small></span></li>
-  </ul>
-  <p class="cal-hint" data-i18n="cal.hint">Сначала отметьте заезд, затем выезд. Занятые дни выбрать нельзя. Наличие показано для примера.</p>
-  <button class="btn sun" type="button" id="calDone" data-i18n="cal.done">Готово</button>
+<dialog id="calDialog" class="cal" aria-labelledby="calMonth"><div class="calbox">
+  <div class="cal-body">
+    <div class="cal-head">
+      <div class="cal-t"><p class="cal-step" id="calStep"></p><h2 class="cal-month" id="calMonth" aria-live="polite"></h2></div>
+      <div class="cal-nav"><button type="button" class="ib" id="calPrev" aria-label="Предыдущий месяц" data-i18n-attr="aria-label:cal.prev"><svg class="i" aria-hidden="true"><use href="#i-left"/></svg></button><button type="button" class="ib" id="calNext" aria-label="Следующий месяц" data-i18n-attr="aria-label:cal.next"><svg class="i" aria-hidden="true"><use href="#i-right"/></svg></button></div>
+      <button type="button" class="cal-help" id="calHelp" aria-expanded="false" aria-controls="calPop" aria-label="Что значат цвета" data-i18n-attr="aria-label:cal.help">?</button>
+    </div>
+    <div class="cal-pop" id="calPop" hidden>
+      <ul>
+        <li><i class="sw free"></i><span data-i18n="cal.legFree">Свободно, есть номера</span></li>
+        <li><i class="sw full"></i><span data-i18n="cal.legFull">Занято, выбрать нельзя</span></li>
+        <li><i class="sw pick"></i><span data-i18n="cal.period">Ваш период</span></li>
+      </ul>
+      <p data-i18n="cal.note">Сначала заезд, потом выезд. Наличие показано для примера.</p>
+    </div>
+    <div class="cal-week" id="calWeek" aria-hidden="true"></div>
+    <div class="cal-days" id="calDays"></div>
+  </div>
+  <div class="cal-foot">
+    <div class="cal-per"><b id="calPerB"></b><span id="calPerS"></span></div>
+    <button type="button" class="cal-cancel" id="calCancel" data-i18n="cal.cancel">Отмена</button>
+    <button type="button" class="cal-done" id="calDone" data-i18n="cal.done">Готово</button>
+  </div>
 </div></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -396,7 +415,7 @@
   const T = {
     ru: { loc: 'ru-RU', any: 'Любая', total: 'Итого', pick: 'Выберите даты, и мы посчитаем стоимость.', bad: 'Выезд должен быть позже заезда.',
       nights: (n) => `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'ночь' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'ночи' : 'ночей'}`,
-      perNight: (p) => `${p} за ночь`, pickDate: 'Выберите дату', needDates: 'Сначала выберите даты заезда и выезда.', 'cal.choose': 'Выберите даты', 'cal.free': 'свободно', 'cal.few': 'мало мест', 'cal.full': 'занято', notSent: 'Заявка не отправлена: форма пока не подключена. Позвоните в отель.' },
+      perNight: (p) => `${p} за ночь`, pickDate: 'Выберите дату', needDates: 'Сначала выберите даты заезда и выезда.', 'cal.stepIn': 'Выберите заезд', 'cal.stepOut': 'Теперь выберите выезд', 'cal.stepDone': 'Даты выбраны', 'cal.none': 'Даты не выбраны', 'cal.tap': 'нажмите на день', 'cal.choose': 'Выберите даты', 'cal.free': 'свободно', 'cal.few': 'мало мест', 'cal.full': 'занято', notSent: 'Заявка не отправлена: форма пока не подключена. Позвоните в отель.' },
     en: {
       loc: 'en-GB', any: 'Any', total: 'Total', pick: 'Choose your dates and we will work out the price.', bad: 'Check-out must be after check-in.',
       nights: (n) => `${n} ${n === 1 ? 'night' : 'nights'}`, perNight: (p) => `${p} per night`, notSent: 'Not sent yet: please call us', dark: 'Dark theme', light: 'Light theme', ru: 'Русский', en: 'English', theme: 'Theme', lang: 'Language',
@@ -432,7 +451,7 @@
       'nav.label': 'Sections', 'nav.home': 'Home', 'nav.rooms': 'Rooms', 'nav.services': 'Services', 'nav.gallery': 'Photos', 'nav.contacts': 'Contacts', close: 'Close',
       'bk.title': 'Booking request', 'bk.lead': 'Leave your contacts, and the administrator will get in touch and confirm availability.', 'bk.send': 'Send request',
 
-      'cal.title': 'Choose your dates', 'cal.prev': 'Previous month', 'cal.next': 'Next month', 'cal.free': 'Free', 'cal.freeD': 'Rooms available', 'cal.few': 'Few left', 'cal.fewD': '1 or 2 rooms left', 'cal.full': 'Booked', 'cal.fullD': 'No rooms available', 'cal.period': 'Your stay', 'cal.hint': 'Pick check-in first, then check-out. Booked days cannot be chosen. Availability is shown as an example.', 'cal.done': 'Done',
+      'cal.stepIn': 'Choose check-in', 'cal.stepOut': 'Now choose check-out', 'cal.stepDone': 'Dates selected', 'cal.none': 'No dates yet', 'cal.tap': 'tap a day', 'cal.cancel': 'Cancel', 'cal.help': 'What the colours mean', 'cal.legFree': 'Free, rooms available', 'cal.legFull': 'Booked, cannot be chosen', 'cal.note': 'Check-in first, then check-out. Availability is shown as an example.', 'cal.title': 'Choose your dates', 'cal.prev': 'Previous month', 'cal.next': 'Next month', 'cal.free': 'Free', 'cal.freeD': 'Rooms available', 'cal.few': 'Few left', 'cal.fewD': '1 or 2 rooms left', 'cal.full': 'Booked', 'cal.fullD': 'No rooms available', 'cal.period': 'Your stay', 'cal.hint': 'Pick check-in first, then check-out. Booked days cannot be chosen. Availability is shown as an example.', 'cal.done': 'Done',
       pickDate: 'Select date', needDates: 'Choose check-in and check-out dates first.', 'cal.choose': 'Choose dates',
       't.morning': 'Morning', 't.day': 'Day', 't.evening': 'Evening', 't.night': 'Night', 'day.title': 'Care at every hour', 'day.lead': 'What the hotel does for guests in the morning, afternoon, evening and at night.',
       prev: 'Previous', next: 'Next', 'rooms.aria': 'Rooms', 'hero.kick': 'A hotel in Grozny', 'nav.faq': 'FAQ', g6: 'A room with a window onto the embankment and a turquoise throw',
@@ -488,14 +507,14 @@
   const dfmt = (d, o) => new Intl.DateTimeFormat(L().loc || 'ru-RU', o).format(d);
   const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
   /* наличие для примера: настоящих данных пока нет */
-  function statusFor(d) { const x = (d.getDate() * 13 + d.getMonth() * 7 + d.getFullYear()) % 17; return x === 0 || x === 7 ? 'full' : (x === 3 || x === 11 || x === 15 ? 'few' : 'free'); }
+  function statusFor(d) { const x = (d.getDate() * 13 + d.getMonth() * 7 + d.getFullYear()) % 17; return x === 0 || x === 7 ? 'full' : 'free'; }
   const hasFull = (a, b) => { for (const d = new Date(a); d < b; d.setDate(d.getDate() + 1)) if (statusFor(d) === 'full') return true; return false; };
   function shortDate(d) { const p = new Intl.DateTimeFormat(L().loc || 'ru-RU', { day: 'numeric', month: 'short', year: 'numeric' }).formatToParts(d); const g = (k) => (p.find((x) => x.type === k) || { value: '' }).value.replace('.', ''); return `${g('day')} ${g('month')} ${g('year')}`; }
   function setBtn(id, val) { const b = $(`#${id}Btn`), s = $(`#${id}V`); b.classList.toggle('set', !!val); s.textContent = val ? shortDate(fromIso(val)) : tr('pickDate'); }
   function refreshDates() { ['qIn', 'qOut', 'bkIn', 'bkOut'].forEach((id) => setBtn(id, $(`#${id}`).value)); }
   function setDates(base, a, b) { $(`#${base}In`).value = a || ''; $(`#${base}Out`).value = b || ''; refreshDates(); if (base === 'bk') renderTotal(); }
   function renderCal() {
-    const m = cal.month; $('#calMonth').textContent = cap(dfmt(m, { month: 'long', year: 'numeric' }));
+    const m = cal.month; $('#calMonth').textContent = cap(dfmt(m, { month: 'long', year: 'numeric' }).replace(/\s?г\.$/, ''));
     $('#calWeek').innerHTML = ''; for (let i = 0; i < 7; i++) { const s = document.createElement('span'); s.textContent = dfmt(new Date(2024, 0, 1 + i), { weekday: 'short' }).toUpperCase(); $('#calWeek').append(s); }
     $('#calPrev').disabled = m <= new Date(today.getFullYear(), today.getMonth(), 1);
     calDays.innerHTML = ''; const off = (new Date(m.getFullYear(), m.getMonth(), 1).getDay() + 6) % 7, n = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
@@ -507,8 +526,10 @@
       b.setAttribute('aria-pressed', String(!!(isS || isE))); b.setAttribute('aria-label', `${dfmt(d, { day: 'numeric', month: 'long' })}, ${past ? '' : tr(`cal.${st}`)}`);
       b.addEventListener('click', () => pickDay(d)); calDays.append(b);
     }
-    const per = $('#calPeriod'); const nn = cal.start && cal.end ? Math.round((cal.end - cal.start) / 86400000) : 0;
-    per.textContent = cal.start && cal.end ? `${dfmt(cal.start, { day: 'numeric', month: 'short' })} – ${dfmt(cal.end, { day: 'numeric', month: 'short' })}, ${tr('nights')(nn)}` : (cal.start ? dfmt(cal.start, { day: 'numeric', month: 'long' }) : tr('cal.choose'));
+    const sd = (d) => dfmt(d, { day: 'numeric', month: 'short' }).replace('.', '');
+    $('#calStep').textContent = tr(!cal.start ? 'cal.stepIn' : (!cal.end ? 'cal.stepOut' : 'cal.stepDone'));
+    $('#calPerB').textContent = cal.start ? `${sd(cal.start)} – ${cal.end ? sd(cal.end) : '…'}` : tr('cal.none');
+    $('#calPerS').textContent = cal.start && cal.end ? tr('nights')(Math.round((cal.end - cal.start) / 86400000)) : tr(cal.start ? 'cal.stepOut' : 'cal.tap');
     $('#calDone').disabled = !(cal.start && cal.end);
   }
   function pickDay(d) {
@@ -524,7 +545,10 @@
   $$('.datebtn').forEach((b) => b.addEventListener('click', () => openCal(b.dataset.cal)));
   $('#calPrev').addEventListener('click', () => { cal.month = new Date(cal.month.getFullYear(), cal.month.getMonth() - 1, 1); renderCal(); });
   $('#calNext').addEventListener('click', () => { cal.month = new Date(cal.month.getFullYear(), cal.month.getMonth() + 1, 1); renderCal(); });
-  $('#calClose').addEventListener('click', () => calDlg.close()); calDlg.addEventListener('click', (e) => { if (e.target === calDlg) calDlg.close(); });
+  const calHelp = $('#calHelp'), calPop = $('#calPop'); const hidePop = () => { calPop.hidden = true; calHelp.setAttribute('aria-expanded', 'false'); };
+  calHelp.addEventListener('click', (e) => { e.stopPropagation(); calPop.hidden = !calPop.hidden; calHelp.setAttribute('aria-expanded', String(!calPop.hidden)); });
+  calDlg.addEventListener('click', (e) => { if (!calPop.hidden && !calPop.contains(e.target)) hidePop(); }); calDlg.addEventListener('close', hidePop);
+  $('#calCancel').addEventListener('click', () => calDlg.close()); calDlg.addEventListener('click', (e) => { if (e.target === calDlg) calDlg.close(); });
   $('#calDone').addEventListener('click', () => { setDates(cal.target, iso(cal.start), iso(cal.end)); calDlg.close(); });
 
   const qRoom = $('#qRoom'), bkRoom = $('#bkRoom'), bkIn = $('#bkIn'), bkOut = $('#bkOut'), total = $('#bkTotal'), dlg = $('#bookDialog');
