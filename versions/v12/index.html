@@ -206,8 +206,8 @@
   .pick span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .pick::after { content: ""; flex: none; width: 8px; height: 8px; margin-top: -4px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); opacity: .6; transition: transform .2s; }
   .pick[aria-expanded="true"] { box-shadow: inset 0 0 0 2px var(--sun), 0 0 0 4px rgb(200 72 31 / .2); } .pick[aria-expanded="true"]::after { transform: translateY(4px) rotate(-135deg); }
-  .pick-list { position: absolute; z-index: 30; top: calc(100% + 6px); left: 0; min-width: 100%; width: max-content; max-width: min(320px, calc(100vw - 32px)); margin: 0; padding: 6px; list-style: none; border-radius: 18px; background: #fff; color: var(--ink); box-shadow: 0 24px 50px -12px rgb(39 28 37 / .45), 0 0 0 1px rgb(39 28 37 / .06); animation: up .25s var(--ease) both; }
-  .pick-list[hidden] { display: none; } .field.pick-right .pick-list { left: auto; right: 0; }
+  .pick-list { position: fixed; z-index: 95; top: 0; left: 0; max-height: 60vh; overflow: auto; min-width: 100%; width: max-content; max-width: min(320px, calc(100vw - 32px)); margin: 0; padding: 6px; list-style: none; border-radius: 18px; background: #fff; color: var(--ink); box-shadow: 0 24px 50px -12px rgb(39 28 37 / .45), 0 0 0 1px rgb(39 28 37 / .06); animation: up .25s var(--ease) both; }
+  .pick-list[hidden] { display: none; }
   .pick-list li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 14px; border-radius: 12px; font-weight: 500; cursor: pointer; }
   .pick-list li:hover { background: var(--dawn); }
   .pick-list li[aria-selected="true"] { color: var(--sun); font-weight: 700; } .pick-list li[aria-selected="true"]::after { content: ""; flex: none; width: 6px; height: 11px; margin-top: -3px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
@@ -312,7 +312,7 @@
   </section>
 
   <section class="sec morning" id="rooms" data-part="morning" aria-labelledby="roomsT">
-    <div class="w rooms-head rv"><div class="sec-head"><span class="time"><svg class="i" aria-hidden="true"><use href="#i-sunrise"/></svg><span data-i18n="t.morning">Утро</span></span><h2 id="roomsT" data-i18n="rooms.title">Выберите номер</h2><p data-i18n="rooms.lead">Найдите подходящий вариант для вашего отдыха.</p></div>
+    <div class="w rooms-head rv"><div class="sec-head"><h2 id="roomsT" data-i18n="rooms.title">Выберите номер</h2><p data-i18n="rooms.lead">Найдите подходящий вариант для вашего отдыха.</p></div>
       <div class="arrows"><button type="button" id="prev" aria-label="Назад" data-i18n-attr="aria-label:prev"><svg class="i" aria-hidden="true"><use href="#i-left"/></svg></button><button type="button" id="next" aria-label="Вперёд" data-i18n-attr="aria-label:next"><svg class="i" aria-hidden="true"><use href="#i-right"/></svg></button></div></div>
     <ul class="track" id="track" tabindex="0" aria-label="Номера" data-i18n-attr="aria-label:rooms.aria">
       <li class="room" data-room="standard" data-price="4500"><div class="ph"><img src="../../photo-3.jpg" alt="Номер Стандарт: кровать у окна с шторами" data-i18n-attr="alt:r.standard.alt" width="638" height="480" loading="lazy"></div><div class="room-in"><span class="kind" data-i18n="r.standard.kind">Уютный номер</span><h3 data-i18n="r.standard.name">Стандарт</h3><p class="d" data-i18n="r.standard.desc">Уютный номер для комфортного отдыха.</p><div class="chips"><span><svg class="i" aria-hidden="true"><use href="#i-user"/></svg><span data-i18n="r.standard.cap">до 2 гостей</span></span><span><svg class="i" aria-hidden="true"><use href="#i-size"/></svg>20 м²</span><span><svg class="i" aria-hidden="true"><use href="#i-bed"/></svg><span data-i18n="r.standard.beds">1 двуспальная кровать</span></span></div><div class="buy"><p class="price"><span data-price-view>4 500 ₽</span><small data-i18n="perNightLabel">за ночь</small></p><button class="btn sun small" type="button" data-book data-room-pick="standard" data-i18n="book">Забронировать</button></div></div></li>
@@ -320,12 +320,11 @@
       <li class="room" data-room="deluxe" data-price="8500"><div class="ph"><img src="../../photo-10.jpg" alt="Номер Делюкс: тёплый свет, кровать и кресло" data-i18n-attr="alt:r.deluxe.alt" width="638" height="480" loading="lazy"></div><div class="room-in"><span class="kind" data-i18n="r.deluxe.kind">Особенный отдых</span><h3 data-i18n="r.deluxe.name">Делюкс</h3><p class="d" data-i18n="r.deluxe.desc">Просторный номер с отдельной зоной отдыха.</p><div class="chips"><span><svg class="i" aria-hidden="true"><use href="#i-user"/></svg><span data-i18n="r.deluxe.cap">до 4 гостей</span></span><span><svg class="i" aria-hidden="true"><use href="#i-size"/></svg>34 м²</span><span><svg class="i" aria-hidden="true"><use href="#i-bed"/></svg><span data-i18n="r.deluxe.beds">1 двуспальная кровать + диван</span></span></div><div class="buy"><p class="price"><span data-price-view>8 500 ₽</span><small data-i18n="perNightLabel">за ночь</small></p><button class="btn sun small" type="button" data-book data-room-pick="deluxe" data-i18n="book">Забронировать</button></div></div></li>
       <li class="room" data-room="lux" data-price="12500"><div class="ph"><img src="../../photo-6.jpg" alt="Номер Люкс: спальня с большой кроватью и окнами" data-i18n-attr="alt:r.lux.alt" width="588" height="340" loading="lazy"></div><div class="room-in"><span class="kind" data-i18n="r.lux.kind">Максимум комфорта</span><h3 data-i18n="r.lux.name">Люкс</h3><p class="d" data-i18n="r.lux.desc">Просторный люкс для длительного и особенного отдыха.</p><div class="chips"><span><svg class="i" aria-hidden="true"><use href="#i-user"/></svg><span data-i18n="r.lux.cap">до 4 гостей</span></span><span><svg class="i" aria-hidden="true"><use href="#i-size"/></svg>48 м²</span><span><svg class="i" aria-hidden="true"><use href="#i-bed"/></svg><span data-i18n="r.lux.beds">Спальня и гостиная</span></span></div><div class="buy"><p class="price"><span data-price-view>12 500 ₽</span><small data-i18n="perNightLabel">за ночь</small></p><button class="btn sun small" type="button" data-book data-room-pick="lux" data-i18n="book">Забронировать</button></div></div></li>
     </ul>
-    <div class="w"><p class="note" data-i18n="rooms.note">Цены показаны для демонстрации. Точную стоимость и наличие на ваши даты подтвердит администратор.</p></div>
   </section>
 
   <section class="sec noon" id="about" data-part="day" aria-labelledby="aboutT"><div class="w about">
     <div class="ph rv"><img src="../../photo-0.jpg" alt="Фасад отеля вечером, окна светятся тёплым светом" data-i18n-attr="alt:about.alt" width="459" height="289" loading="lazy"></div>
-    <div class="rv"><span class="time"><svg class="i" aria-hidden="true"><use href="#i-sun"/></svg><span data-i18n="t.day">День</span></span><h2 id="aboutT" data-i18n="about.title">Гостеприимство в деталях</h2>
+    <div class="rv"><h2 id="aboutT" data-i18n="about.title">Гостеприимство в деталях</h2>
       <p data-i18n="about.p1">«Ангел», небольшой городской отель для тех, кто ценит спокойствие, личное пространство и тёплый приём. Здесь легко восстановить силы после насыщенного дня и почувствовать ритм Грозного.</p>
       <p data-i18n-html="about.p2">Всего <strong>десять номеров</strong>, чтобы сохранить камерную атмосферу и уделить внимание каждому гостю.</p>
       <div class="figs"><div><b>10</b><span data-i18n="tile.rooms">номеров</span></div><div><b>4</b><span data-i18n="tile.cats">категории</span></div><div><b>24/7</b><span data-i18n="tile.desk">стойка гостя</span></div></div></div>
@@ -343,7 +342,7 @@
   </div></section>
 
   <section class="sec evening" id="day" data-part="evening" aria-labelledby="dayT"><div class="w">
-    <div class="sec-head rv"><span class="time"><svg class="i" aria-hidden="true"><use href="#i-sunset"/></svg><span data-i18n="t.evening">Вечер</span></span><h2 id="dayT" data-i18n="svc.title">Приятные детали</h2><p data-i18n="svc.lead">Забота о гостях, комфорт в номерах и внимание к мелочам, чтобы вы могли просто отдыхать.</p></div>
+    <div class="sec-head rv"><h2 id="dayT" data-i18n="svc.title">Приятные детали</h2><p data-i18n="svc.lead">Забота о гостях, комфорт в номерах и внимание к мелочам, чтобы вы могли просто отдыхать.</p></div>
     <div class="svc rv"><div class="grp"><div class="row"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-wifi"/></svg></span><span class="tx"><b data-i18n="svc.wifi.t">Быстрый Wi‑Fi</b><span data-i18n="svc.wifi.d">Оставайтесь на связи и работайте с комфортом.</span></span></div><div class="row"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg></span><span class="tx"><b data-i18n="svc.desk.t">Стойка 24/7</b><span data-i18n="svc.desk.d">Поможем с заездом, такси и любыми вопросами в любое время.</span></span></div></div><div class="grp"><div class="row"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg></span><span class="tx"><b data-i18n="svc.loc.t">Удобное расположение</b><span data-i18n="svc.loc.d">Отель находится в городе, рядом с городской инфраструктурой.</span></span></div><div class="row"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-coffee"/></svg></span><span class="tx"><b data-i18n="svc.bf.t">Завтрак</b><span data-i18n="svc.bf.d">Неспешное утро и вкусный завтрак по предварительному запросу.</span></span></div></div></div>
   </div></section>
 
@@ -359,7 +358,7 @@
   </div></section>
 
   <section class="sec night" id="contacts" data-part="night" aria-labelledby="ctT"><span class="stars" aria-hidden="true"></span><div class="w contacts">
-    <div class="rv"><span class="time"><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg><span data-i18n="t.night">Ночь</span></span><h2 id="ctT" data-i18n="ct.title">Удобно добраться, легко остаться</h2><p data-i18n="ct.lead">Будем рады помочь спланировать ваш приезд. Позвоните нам или напишите, ответим на вопросы о размещении.</p>
+    <div class="rv"><h2 id="ctT" data-i18n="ct.title">Удобно добраться, легко остаться</h2><p data-i18n="ct.lead">Будем рады помочь спланировать ваш приезд. Позвоните нам или напишите, ответим на вопросы о размещении.</p>
       <a class="phone" href="tel:+79280000000">+7 (928) 000-00-00</a>
       <dl class="dl"><div><dt data-i18n="ct.addr">Адрес</dt><dd data-i18n="ct.addrv">Грозный, улица Вахи Алиева, 45</dd></div><div><dt data-i18n="ct.desk">Стойка гостя</dt><dd data-i18n="ct.deskv">Круглосуточно</dd></div><div><dt data-i18n="ct.phone">Телефон</dt><dd>+7 (928) 000-00-00<small data-i18n="ct.demo">Номер и адрес указаны для демонстрации</small></dd></div></dl>
       <div class="msgrs"><a class="btn sun small" href="https://wa.me/79280000000" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp</a><a class="btn ghost small" href="tg://resolve?phone=79280000000"><svg class="i" aria-hidden="true"><use href="#i-send"/></svg>Telegram</a></div></div>
@@ -609,11 +608,16 @@
     const choose = (i) => { sel.selectedIndex = i; sel.dispatchEvent(new Event('change', { bubbles: true })); sync(); closePick(); btn.focus(); };
     list.addEventListener('click', (e) => { const li = e.target.closest('li'); if (li) choose(+li.dataset.i); });
     btn.addEventListener('click', (e) => { e.stopPropagation(); const was = openPick && openPick.btn === btn; closePick(); if (was) return;
-      sync(); f.classList.toggle('pick-right', btn.getBoundingClientRect().left > innerWidth / 2); list.hidden = false; btn.setAttribute('aria-expanded', 'true'); openPick = { btn, list }; });
+      sync(); (btn.closest('dialog') || document.body).append(list); list.hidden = false; placePick(btn, list); requestAnimationFrame(() => placePick(btn, list)); btn.setAttribute('aria-expanded', 'true'); openPick = { btn, list }; });
     btn.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sel.selectedIndex = Math.min(sel.options.length - 1, Math.max(0, sel.selectedIndex + (e.key === 'ArrowDown' ? 1 : -1))); sel.dispatchEvent(new Event('change', { bubbles: true })); sync(); } });
     sel.addEventListener('change', sync); new MutationObserver(sync).observe(sel, { childList: true, subtree: true, characterData: true }); sync();
   });
   document.addEventListener('click', (e) => { if (openPick && !openPick.list.contains(e.target)) closePick(); });
+  function placePick(btn, list) { const r = btn.getBoundingClientRect(); list.style.minWidth = `${r.width}px`; const w = Math.max(r.width, list.offsetWidth), h = list.offsetHeight;
+    const left = Math.max(8, Math.min(r.left + w > innerWidth - 8 ? r.right - w : r.left, innerWidth - w - 8));
+    const below = innerHeight - r.bottom - 8 >= h || r.top < h + 8; list.style.left = `${left}px`; list.style.top = `${below ? r.bottom + 6 : r.top - h - 6}px`; }
+  const rePick = () => { if (openPick) placePick(openPick.btn, openPick.list); }; addEventListener('scroll', rePick, { passive: true }); addEventListener('resize', rePick);
+  $$('dialog').forEach((d) => { d.addEventListener('close', closePick); d.addEventListener('scroll', rePick, true); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && openPick) { e.stopPropagation(); e.preventDefault(); closePick(); } }, true);
   const sv = store.get('lang'); if (sv === 'en') applyLang('en'); else $$('[data-price-view]').forEach((e) => { e.textContent = `${fmt().format(Number(e.closest('[data-price]').dataset.price))} ₽`; });
 })();
