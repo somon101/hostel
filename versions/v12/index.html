@@ -193,6 +193,7 @@
   .faq details p { padding: 0 22px 18px; color: var(--muted); font-size: 16px; line-height: 1.55; max-width: 44em; }
 
   /* поля дат: кнопки, открывающие свой календарь */
+  .book .two, .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } .datebtn { min-width: 0; } .datebtn span { min-width: 0; }
   .field .lab { font-size: 13px; font-weight: 600; color: var(--muted); } .book .field .lab { color: rgb(255 255 255 / .85); }
   .datebtn { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 50px; padding: 0 16px; border: 0; border-radius: 14px; background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px rgb(39 28 37 / .16); font-weight: 500; text-align: left; transition: box-shadow .2s; }
   .datebtn:hover { box-shadow: inset 0 0 0 1px var(--sun); } .datebtn svg.i { width: 20px; height: 20px; color: var(--muted); }
@@ -222,7 +223,7 @@
   @keyframes halo { from { transform: translateY(0); opacity: .85; } to { transform: translateY(-.03em); opacity: 1; } }
   .angel .wing { width: clamp(54px, 15vw, 240px); height: auto; flex: none; filter: drop-shadow(0 0 18px rgb(242 184 102 / .35)); transform-origin: center; animation: flap 6s ease-in-out infinite alternate; } .angel .wing:first-child { transform: scaleX(-1); animation-name: flapL; }
   @keyframes flap { to { transform: translateY(-6px) rotate(-3deg); } } @keyframes flapL { from { transform: scaleX(-1); } to { transform: scaleX(-1) translateY(-6px) rotate(-3deg); } }
-  .foot-logo { display: block; width: min(300px, 70%); height: auto; margin: 0 auto 36px; opacity: .95; }
+  .foot-logo-link { display: block; width: fit-content; margin: 0 auto 48px; } .foot-logo { display: block; width: min(420px, 78vw); height: auto; opacity: .96; filter: drop-shadow(0 0 30px rgb(242 184 102 / .25)); }
 
   @media (max-width: 900px) { .svc { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 640px) {
@@ -349,8 +350,7 @@
 </main>
 
 <footer data-part="night"><div class="w">
-  <a class="foot-mast angel" href="#top" aria-label="Ангел, наверх" data-i18n-attr="aria-label:brand.home"><svg class="wing" viewBox="0 0 200 124" aria-hidden="true" focusable="false"><defs><linearGradient id="wgl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff6e0" stop-opacity=".95"/><stop offset="1" stop-color="#f2b866" stop-opacity=".25"/></linearGradient></defs><path d="M0 72C42 20 112 0 196 12 150 32 100 46 54 80Z" fill="url(#wgl)"/><path d="M6 86C46 52 112 40 182 54 142 68 98 80 58 102Z" fill="url(#wgl)" opacity=".85"/><path d="M14 100C52 82 102 78 164 94 130 102 98 110 68 122Z" fill="url(#wgl)" opacity=".7"/></svg><span class="word"><i class="halo" aria-hidden="true"></i><span data-i18n="brand">Ангел</span></span><svg class="wing" viewBox="0 0 200 124" aria-hidden="true" focusable="false"><defs><linearGradient id="wgr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff6e0" stop-opacity=".95"/><stop offset="1" stop-color="#f2b866" stop-opacity=".25"/></linearGradient></defs><path d="M0 72C42 20 112 0 196 12 150 32 100 46 54 80Z" fill="url(#wgr)"/><path d="M6 86C46 52 112 40 182 54 142 68 98 80 58 102Z" fill="url(#wgr)" opacity=".85"/><path d="M14 100C52 82 102 78 164 94 130 102 98 110 68 122Z" fill="url(#wgr)" opacity=".7"/></svg></a>
-  <img class="foot-logo" src="../../logo.png" alt="Ангел, отель" width="360" height="235" loading="lazy">
+  <a class="foot-logo-link" href="#top" aria-label="Ангел, наверх" data-i18n-attr="aria-label:brand.home"><img class="foot-logo" src="../../logo.png" alt="Ангел, отель" width="360" height="235" loading="lazy"></a>
   <div class="foot-row"><span data-i18n="foot.note">© 2026 Отель «Ангел». Демонстрационный сайт, цены и контакты примерные.</span><nav aria-label="Разделы" data-i18n-attr="aria-label:nav.label"><a href="#rooms" data-i18n="nav.rooms">Номера</a><a href="#day" data-i18n="nav.services">Услуги</a><a href="#faq" data-i18n="nav.faq">Вопросы</a><a href="#contacts" data-i18n="nav.contacts">Контакты</a></nav></div>
 </div></footer>
 
@@ -490,7 +490,8 @@
   /* наличие для примера: настоящих данных пока нет */
   function statusFor(d) { const x = (d.getDate() * 13 + d.getMonth() * 7 + d.getFullYear()) % 17; return x === 0 || x === 7 ? 'full' : (x === 3 || x === 11 || x === 15 ? 'few' : 'free'); }
   const hasFull = (a, b) => { for (const d = new Date(a); d < b; d.setDate(d.getDate() + 1)) if (statusFor(d) === 'full') return true; return false; };
-  function setBtn(id, val) { const b = $(`#${id}Btn`), s = $(`#${id}V`); b.classList.toggle('set', !!val); s.textContent = val ? dfmt(fromIso(val), { day: 'numeric', month: 'long', year: 'numeric' }) : tr('pickDate'); }
+  function shortDate(d) { const p = new Intl.DateTimeFormat(L().loc || 'ru-RU', { day: 'numeric', month: 'short', year: 'numeric' }).formatToParts(d); const g = (k) => (p.find((x) => x.type === k) || { value: '' }).value.replace('.', ''); return `${g('day')} ${g('month')} ${g('year')}`; }
+  function setBtn(id, val) { const b = $(`#${id}Btn`), s = $(`#${id}V`); b.classList.toggle('set', !!val); s.textContent = val ? shortDate(fromIso(val)) : tr('pickDate'); }
   function refreshDates() { ['qIn', 'qOut', 'bkIn', 'bkOut'].forEach((id) => setBtn(id, $(`#${id}`).value)); }
   function setDates(base, a, b) { $(`#${base}In`).value = a || ''; $(`#${base}Out`).value = b || ''; refreshDates(); if (base === 'bk') renderTotal(); }
   function renderCal() {
