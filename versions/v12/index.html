@@ -216,12 +216,12 @@
   .track.peek > li { animation: peek 1.6s var(--ease) 2; }
   @keyframes peek { 0%, 100% { transform: translateX(0); } 35% { transform: translateX(-56px); } 60% { transform: translateX(-40px); } }
   .go { display: none; position: absolute; z-index: 2; right: 10px; top: calc(50% - 46px); width: 52px; height: 52px; border: 0; border-radius: 50%; background: rgb(255 255 255 / .92); color: var(--sun); place-items: center; box-shadow: 0 10px 30px -8px rgb(200 72 31 / .6); transition: opacity .4s, transform .4s var(--ease); }
-  .go::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid rgb(200 72 31 / .5); animation: ring 1.8s ease-out infinite; }
+  .go::before, .go::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 50%; background: rgb(200 72 31 / .22); animation: drop 2.4s cubic-bezier(.2, .6, .35, 1) infinite; } .go::after { animation-delay: 1.2s; }
   .go svg { animation: nudge 1.4s ease-in-out infinite; } .go.gone { opacity: 0; transform: scale(.6); pointer-events: none; }
-  @keyframes ring { 0% { transform: scale(.85); opacity: 1; } 100% { transform: scale(1.35); opacity: 0; } }
+  @keyframes drop { 0% { transform: scale(1); opacity: .9; } 70% { opacity: .25; } 100% { transform: scale(1.7); opacity: 0; } }
   @keyframes nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(4px); } }
   @media (max-width: 640px) { .go { display: grid; } }
-  @media (prefers-reduced-motion: reduce) { .track.peek > li, .go::before, .go svg { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .track.peek > li, .go::before, .go::after, .go svg { animation: none; } }
   /* календарь */
   dialog.cal { width: min(440px, calc(100% - 24px)); overflow: hidden; border-radius: 28px; }
   .calbox { display: flex; flex-direction: column; max-height: calc(100dvh - 24px); }
@@ -520,8 +520,10 @@
 
   /* подсказка, что номера листаются */
   { const go = $('#goNext');
-    go.addEventListener('click', () => next.click());
-    track.addEventListener('scroll', () => go.classList.toggle('gone', track.scrollLeft > 40), { passive: true });
+    const glide = (to) => { const from = track.scrollLeft, d = to - from, t0 = performance.now(), dur = 700; track.style.scrollSnapType = 'none';
+      const ease = (x) => 1 - Math.pow(1 - x, 3); const tick = (now) => { const k = Math.min(1, (now - t0) / dur); track.scrollLeft = from + d * ease(k); if (k < 1) requestAnimationFrame(tick); else track.style.scrollSnapType = ''; }; requestAnimationFrame(tick); };
+    go.addEventListener('click', () => { const cards = [...track.children], pad = cards[0].offsetLeft; const n = cards.find((c) => c.offsetLeft - pad > track.scrollLeft + 10); if (!n) return; if (reduce) track.scrollLeft = n.offsetLeft - pad; else glide(Math.min(n.offsetLeft - pad, track.scrollWidth - track.clientWidth)); });
+    track.addEventListener('scroll', () => go.classList.toggle('gone', track.scrollLeft + track.clientWidth >= track.scrollWidth - 8), { passive: true });
     track.addEventListener('animationend', () => track.classList.remove('peek'));
     if (!reduce && 'IntersectionObserver' in window) { const io = new IntersectionObserver((es) => { if (!es[0].isIntersecting) return; io.disconnect(); setTimeout(() => track.classList.add('peek'), 400); }, { threshold: 0.5 }); io.observe(track); } }
 
