@@ -212,6 +212,11 @@
   .pick-list li:hover { background: var(--dawn); }
   .pick-list li[aria-selected="true"] { color: var(--sun); font-weight: 700; } .pick-list li[aria-selected="true"]::after { content: ""; flex: none; width: 6px; height: 11px; margin-top: -3px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
   .pick-list small { margin-left: auto; color: var(--muted); font-weight: 500; }
+  .swipe { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: -8px; }
+  .dots { display: flex; gap: 8px; } .dots i { width: 8px; height: 8px; border-radius: 999px; background: rgb(39 28 37 / .2); transition: width .3s var(--ease), background-color .3s; } .dots i.on { width: 26px; background: var(--sun); }
+  .swipe-hint { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--muted); transition: opacity .4s; } .swipe-hint svg { color: var(--sun); animation: nudge 1.4s ease-in-out infinite; } .swipe-hint.gone { opacity: 0; }
+  @keyframes nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
+  @media (prefers-reduced-motion: reduce) { .swipe-hint svg { animation: none; } }
   /* календарь */
   dialog.cal { width: min(440px, calc(100% - 24px)); overflow: hidden; border-radius: 28px; }
   .calbox { display: flex; flex-direction: column; max-height: calc(100dvh - 24px); }
@@ -320,6 +325,7 @@
       <li class="room" data-room="deluxe" data-price="8500"><div class="ph"><img src="../../photo-10.jpg" alt="Номер Делюкс: тёплый свет, кровать и кресло" data-i18n-attr="alt:r.deluxe.alt" width="638" height="480" loading="lazy"></div><div class="room-in"><span class="kind" data-i18n="r.deluxe.kind">Особенный отдых</span><h3 data-i18n="r.deluxe.name">Делюкс</h3><p class="d" data-i18n="r.deluxe.desc">Просторный номер с отдельной зоной отдыха.</p><div class="chips"><span><svg class="i" aria-hidden="true"><use href="#i-user"/></svg><span data-i18n="r.deluxe.cap">до 4 гостей</span></span><span><svg class="i" aria-hidden="true"><use href="#i-size"/></svg>34 м²</span><span><svg class="i" aria-hidden="true"><use href="#i-bed"/></svg><span data-i18n="r.deluxe.beds">1 двуспальная кровать + диван</span></span></div><div class="buy"><p class="price"><span data-price-view>8 500 ₽</span><small data-i18n="perNightLabel">за ночь</small></p><button class="btn sun small" type="button" data-book data-room-pick="deluxe" data-i18n="book">Забронировать</button></div></div></li>
       <li class="room" data-room="lux" data-price="12500"><div class="ph"><img src="../../photo-6.jpg" alt="Номер Люкс: спальня с большой кроватью и окнами" data-i18n-attr="alt:r.lux.alt" width="588" height="340" loading="lazy"></div><div class="room-in"><span class="kind" data-i18n="r.lux.kind">Максимум комфорта</span><h3 data-i18n="r.lux.name">Люкс</h3><p class="d" data-i18n="r.lux.desc">Просторный люкс для длительного и особенного отдыха.</p><div class="chips"><span><svg class="i" aria-hidden="true"><use href="#i-user"/></svg><span data-i18n="r.lux.cap">до 4 гостей</span></span><span><svg class="i" aria-hidden="true"><use href="#i-size"/></svg>48 м²</span><span><svg class="i" aria-hidden="true"><use href="#i-bed"/></svg><span data-i18n="r.lux.beds">Спальня и гостиная</span></span></div><div class="buy"><p class="price"><span data-price-view>12 500 ₽</span><small data-i18n="perNightLabel">за ночь</small></p><button class="btn sun small" type="button" data-book data-room-pick="lux" data-i18n="book">Забронировать</button></div></div></li>
     </ul>
+    <div class="w swipe"><div class="dots" id="dots" aria-hidden="true"></div><span class="swipe-hint" id="swipeHint"><span data-i18n="rooms.swipe">Листайте</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
   </section>
 
   <section class="sec noon" id="about" data-part="day" aria-labelledby="aboutT"><div class="w about">
@@ -464,7 +470,7 @@
       'cal.stepIn': 'Choose check-in', 'cal.stepOut': 'Now choose check-out', 'cal.stepDone': 'Dates selected', 'cal.none': 'No dates yet', 'cal.tap': 'tap a day', 'cal.cancel': 'Cancel', 'cal.help': 'What the colours mean', 'cal.legFree': 'Free, rooms available', 'cal.legFull': 'Booked, cannot be chosen', 'cal.note': 'Check-in first, then check-out. Availability is shown as an example.', 'cal.title': 'Choose your dates', 'cal.prev': 'Previous month', 'cal.next': 'Next month', 'cal.free': 'Free', 'cal.freeD': 'Rooms available', 'cal.few': 'Few left', 'cal.fewD': '1 or 2 rooms left', 'cal.full': 'Booked', 'cal.fullD': 'No rooms available', 'cal.period': 'Your stay', 'cal.hint': 'Pick check-in first, then check-out. Booked days cannot be chosen. Availability is shown as an example.', 'cal.done': 'Done',
       pickDate: 'Select', needDates: 'Choose check-in and check-out dates first.', 'cal.choose': 'Choose dates',
       't.morning': 'Morning', 't.day': 'Day', 't.evening': 'Evening', 't.night': 'Night', 'day.title': 'Care at every hour', 'day.lead': 'What the hotel does for guests in the morning, afternoon, evening and at night.',
-      prev: 'Previous', next: 'Next', 'rooms.aria': 'Rooms', 'hero.kick': 'A hotel in Grozny', 'nav.faq': 'FAQ', g6: 'A room with a window onto the embankment and a turquoise throw',
+      prev: 'Previous', next: 'Next', 'rooms.swipe': 'Swipe', 'rooms.aria': 'Rooms', 'hero.kick': 'A hotel in Grozny', 'nav.faq': 'FAQ', g6: 'A room with a window onto the embankment and a turquoise throw',
       notSent: 'The request was not sent: the form is not connected yet. Please call the hotel.',
     },
   };
@@ -507,6 +513,14 @@
   prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: reduce ? 'auto' : 'smooth' })); next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: reduce ? 'auto' : 'smooth' }));
   track.addEventListener('scroll', arrows, { passive: true }); addEventListener('resize', arrows); arrows();
   track.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); next.click(); } if (e.key === 'ArrowLeft') { e.preventDefault(); prev.click(); } });
+
+  /* подсказка, что номера листаются */
+  { const dots = $('#dots'), hint = $('#swipeHint'), cards = $$('#track > li');
+    cards.forEach(() => dots.append(document.createElement('i')));
+    const mark = () => { const i = Math.round(track.scrollLeft / Math.max(1, (track.scrollWidth - track.clientWidth)) * (cards.length - 1)); [...dots.children].forEach((d, k) => d.classList.toggle('on', k === i)); if (track.scrollLeft > 30) hint.classList.add('gone'); };
+    track.addEventListener('scroll', mark, { passive: true }); mark();
+    if (!reduce && 'IntersectionObserver' in window) { const io = new IntersectionObserver((es) => { if (!es[0].isIntersecting) return; io.disconnect();
+      setTimeout(() => { track.style.scrollSnapType = 'none'; track.scrollTo({ left: 90, behavior: 'smooth' }); setTimeout(() => { track.scrollTo({ left: 0, behavior: 'smooth' }); setTimeout(() => { track.style.scrollSnapType = ''; hint.classList.remove('gone'); }, 600); }, 700); }, 500); }, { threshold: 0.6 }); io.observe(track); } }
 
   const pad = (n) => String(n).padStart(2, '0'), iso = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   const today = new Date(); today.setHours(0, 0, 0, 0); 
